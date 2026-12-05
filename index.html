@@ -1,1 +1,5 @@
-
+document.addEventListener('click', function unlockAudio() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  document.removeEventListener('click', unlockAudio);
+});
